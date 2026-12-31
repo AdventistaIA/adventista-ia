@@ -221,6 +221,32 @@ A mensagem central é que Deus continua soberano sobre a história e que o domí
 Para estudar mais: Daniel 7:1–28.`
 },
 {
+
+{
+keys: [
+  "daniel 8",
+  "carneiro e bode",
+  "chifre pequeno daniel 8",
+  "visao de daniel 8",
+  "2300 tardes e manhas"
+],
+text: `Daniel 8 apresenta uma visão profética recebida por Daniel durante o período do Império Babilônico.
+
+Na visão aparecem:
+
+1. Um carneiro com dois chifres, que representa os reis da Média e da Pérsia (Daniel 8:20).
+2. Um bode com um grande chifre, que representa o reino da Grécia, e seu primeiro grande rei (Daniel 8:21).
+3. O grande chifre é quebrado e surgem quatro chifres, representando a divisão daquele reino (Daniel 8:22).
+4. A visão também apresenta um poder simbolizado por um pequeno chifre, que atua contra o povo de Deus e o santuário.
+
+Daniel 8:14 apresenta a declaração de que o santuário seria restaurado ou purificado ao fim de 2.300 tardes e manhãs.
+
+Na interpretação adventista, essa profecia está relacionada ao ministério de Cristo no santuário celestial, tema que também aparece em Hebreus 8 e 9.
+
+A mensagem central é que Deus conduz a história e que Seu plano de restauração e justiça será cumprido.
+
+Para estudar mais: Daniel 8:1–27 e Hebreus 8–9.`
+},
 keys: ["daniel apocalipse", "apocalipse", "profecias biblicas", "profecias bíblicas", "bestas do apocalipse", "sete selos", "trombetas do apocalipse", "fim dos tempos"],
 text: `Daniel e Apocalipse são livros proféticos fundamentais para o estudo das profecias bíblicas.
 
