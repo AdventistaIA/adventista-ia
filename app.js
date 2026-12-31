@@ -51,60 +51,212 @@ renderStudies();
 let dayIndex=new Date().getDate()%daily.length;function showDaily(){const d=daily[dayIndex];$("#dailyTitle").textContent=d[0];$("#dailyVerse").textContent=d[1];$("#dailyRef").textContent=d[2];$("#dailyReflection").textContent=d[3];$("#dailyAction").textContent=d[4];$("#dailyPrayer").textContent=d[5]}showDaily();$("#newDaily").onclick=()=>{dayIndex=(dayIndex+1)%daily.length;showDaily()};
 const answers = [
 {
-keys: ["sábado", "sabado", "sétimo dia", "setimo dia", "dia de descanso"],
-text: "O sábado é apresentado na Bíblia como o sétimo dia da semana. Sua origem está na criação, quando Deus descansou, abençoou e santificou esse dia (Gênesis 2:1–3). Posteriormente, o sábado foi incluído nos Dez Mandamentos (Êxodo 20:8–11). Jesus demonstrou que o sábado foi estabelecido para o benefício da humanidade (Marcos 2:27–28) e participou das atividades religiosas nesse dia (Lucas 4:16). Na compreensão da Igreja Adventista do Sétimo Dia, o sábado continua sendo um dia especial de descanso, adoração, comunhão com Deus, convivência familiar e serviço ao próximo. Também é um memorial da criação e um sinal de relacionamento com Deus (Ezequiel 20:12). Para aprofundar o estudo, leia Gênesis 2:1–3, Êxodo 20:8–11, Isaías 58:13–14 e Hebreus 4:9–11. É importante considerar o contexto de cada passagem e reconhecer que diferentes tradições cristãs interpretam a observância do sábado de maneiras distintas."
+keys: ["sabado", "sábado", "dia de descanso", "setimo dia", "sétimo dia", "guardar o sabado", "guardar o sábado"],
+text: `Na compreensão adventista, o sábado é o sétimo dia da semana, separado por Deus desde a criação e incluído nos Dez Mandamentos.
+
+Gênesis 2:1–3 apresenta Deus abençoando e santificando o sétimo dia. Em Êxodo 20:8–11, o quarto mandamento orienta a humanidade a lembrar do sábado e santificá-lo.
+
+Jesus também frequentava a sinagoga aos sábados (Lucas 4:16) e ensinou que o sábado foi estabelecido por causa da humanidade (Marcos 2:27–28).
+
+Os adventistas observam o sábado do pôr do sol de sexta-feira ao pôr do sol de sábado, dedicando esse período à adoração, ao descanso, à comunhão familiar e ao serviço ao próximo.
+
+O sábado é compreendido como um presente de Deus, não como um meio de comprar a salvação.
+
+Para estudar mais: Gênesis 2:1–3; Êxodo 20:8–11; Isaías 58:13–14; Marcos 2:27–28 e Lucas 4:16.`
 },
 {
-keys: ["volta de jesus", "segunda vinda", "jesus vai voltar", "quando jesus voltará", "retorno de cristo"],
-text: "A Bíblia ensina que Jesus voltará pessoalmente e de maneira visível. Leia João 14:1–3, Mateus 24:30–36 e 1 Tessalonicenses 4:16–17. A data da volta de Jesus não foi revelada. Na esperança adventista, esse acontecimento representa a promessa de restauração e vida eterna."
+keys: ["salvacao", "salvação", "ser salvo", "como posso ser salvo", "vida eterna", "graca de deus", "graça de deus"],
+text: `Na fé cristã e na compreensão adventista, a salvação é um presente da graça de Deus, recebido pela fé em Jesus Cristo.
+
+Efésios 2:8–10 ensina que somos salvos pela graça, mediante a fé, e que as boas obras são fruto dessa nova vida, não o pagamento pela salvação.
+
+Romanos 5:8 demonstra o amor de Deus ao enviar Cristo para morrer por nós. João 3:16 apresenta a promessa de vida eterna para aqueles que creem em Jesus.
+
+O arrependimento e a transformação fazem parte da resposta à atuação do Espírito Santo (João 3:3–8; Tito 3:4–7).
+
+Tiago 2:14–18 também ensina que a fé verdadeira se manifesta em atitudes. Portanto, a obediência não compra a salvação: ela é uma consequência de uma vida transformada por Cristo.
+
+Para estudar mais: João 3:16; Romanos 5:1–8; Efésios 2:8–10; Tiago 2:14–18 e Tito 3:4–7.`
 },
 {
-keys: ["salvação", "salvacao", "ser salvo", "graça", "graca", "como ser salvo"],
-text: "A salvação é um presente da graça de Deus, oferecido à humanidade por meio de Jesus Cristo. Efésios 2:8–10 ensina que somos salvos pela graça, mediante a fé, e não por nossas próprias obras. Isso significa que ninguém pode conquistar a salvação como recompensa por seus méritos. João 3:16 apresenta o amor de Deus ao enviar Seu Filho para que todo aquele que Nele crê tenha a vida eterna. Romanos 5:1–2 explica que somos justificados pela fé e temos paz com Deus por meio de Jesus Cristo. Tiago 2:17–18 ensina que a fé verdadeira se manifesta em atitudes e obras. Na compreensão adventista, a obediência aos mandamentos e as boas obras não compram a salvação; são frutos de uma vida transformada pelo amor de Cristo. Para aprofundar, leia Efésios 2:8–10, João 3:16, Romanos 5:1–2, Tiago 2:14–18 e Gálatas 2:16."
+keys: ["volta de jesus", "segunda vinda", "segunda vinda de cristo", "jesus vai voltar", "retorno de jesus", "quando jesus voltara"],
+text: `A segunda vinda de Jesus Cristo é uma das principais esperanças da fé cristã e uma crença fundamental da Igreja Adventista do Sétimo Dia.
+
+Em João 14:1–3, Jesus promete voltar para buscar Seus seguidores e levá-los para estar com Ele. Mateus 24:30–36 apresenta Sua vinda como um acontecimento visível e glorioso, deixando claro que ninguém conhece o dia ou a hora.
+
+Atos 1:9–11 confirma a promessa de que Jesus voltará da mesma maneira como foi visto subir ao céu.
+
+Em 1 Tessalonicenses 4:13–18, Paulo descreve a ressurreição dos que morreram em Cristo e o encontro dos salvos com o Senhor.
+
+Na compreensão adventista, a volta de Jesus será pessoal, literal, visível e gloriosa. Essa promessa oferece esperança diante do sofrimento e aponta para a restauração de todas as coisas.
+
+A Bíblia não autoriza marcar datas para esse acontecimento.
+
+Para aprofundar: João 14:1–3; Mateus 24:30–36; Atos 1:9–11; 1 Tessalonicenses 4:13–18 e 1 Coríntios 15:51–54.`
 },
 {
-keys: ["estado dos mortos", "o que acontece depois da morte", "alma", "morte", "mortos"],
-text: "Na compreensão adventista, a morte é comparada ao sono e os mortos aguardam a ressurreição. Entre as passagens estudadas estão Eclesiastes 9:5–6, João 11:11–14 e 1 Tessalonicenses 4:13–18. Outras tradições cristãs interpretam esses textos de maneiras diferentes."
+keys: ["estado dos mortos", "o que acontece depois da morte", "os mortos", "alma depois da morte", "sono da morte", "ressurreicao dos mortos", "ressurreição dos mortos"],
+text: `Na compreensão adventista, a morte é comparada pela Bíblia a um sono, um estado de inconsciência até a ressurreição.
+
+Eclesiastes 9:5–6,10 descreve que os mortos não participam das atividades realizadas debaixo do sol. Em João 11:11–14, Jesus compara a morte de Lázaro ao sono antes de explicar claramente que ele havia morrido.
+
+A esperança cristã não está em uma vida consciente independente de Deus, mas na promessa da ressurreição por meio de Jesus Cristo.
+
+Em 1 Tessalonicenses 4:13–18, Paulo ensina que os que morreram em Cristo ressuscitarão quando Jesus voltar. Em 1 Coríntios 15:51–54, apresenta a transformação dos fiéis na ressurreição.
+
+Outras tradições cristãs interpretam alguns desses textos de maneira diferente. O importante é estudar cada passagem em seu contexto.
+
+Para estudar mais: Eclesiastes 9:5–10; João 11:11–14; 1 Coríntios 15:51–54 e 1 Tessalonicenses 4:13–18.`
 },
 {
-keys: ["ellen white", "ellen g white", "quem foi ellen", "espírito de profecia"],
-text: "Ellen G. White foi uma das pioneiras do movimento adventista e uma escritora cristã. A Igreja Adventista entende que seu ministério manifestou o dom de profecia. Entretanto, a Bíblia permanece como norma final de fé e prática. Leia 1 Tessalonicenses 5:19–21 e Apocalipse 19:10."
+keys: ["ellen white", "ellen g white", "espirito de profecia", "espírito de profecia", "profetisa adventista", "quem foi ellen"],
+text: `Ellen G. White (1827–1915) foi uma escritora e pioneira do movimento adventista, cuja atuação teve grande influência na formação e no desenvolvimento da Igreja Adventista do Sétimo Dia.
+
+Os adventistas reconhecem seu ministério como uma manifestação do dom de profecia mencionado na Bíblia. Seus escritos abordam temas como Jesus Cristo, educação, saúde, família e vida cristã.
+
+Entretanto, a Bíblia permanece como a autoridade final para a fé e a prática cristã. Os próprios textos bíblicos orientam os cristãos a examinar as mensagens e reter o que é bom (1 Tessalonicenses 5:19–21).
+
+Apocalipse 19:10 relaciona o testemunho de Jesus ao espírito de profecia. Esse texto faz parte da compreensão adventista sobre o assunto, mas deve ser estudado em seu contexto.
+
+É importante conhecer a história, os escritos e as contribuições de Ellen White com responsabilidade, sem colocar qualquer autor acima das Escrituras.
+
+Para estudar mais: Joel 2:28–29; 1 Tessalonicenses 5:19–21 e Apocalipse 19:10.`
 },
 {
-keys: ["dez mandamentos", "mandamentos", "lei de deus"],
-text: "Os Dez Mandamentos estão registrados em Êxodo 20:1–17 e Deuteronômio 5:6–21. Jesus resumiu os princípios da lei no amor a Deus e ao próximo, conforme Mateus 22:37–40."
+keys: ["dez mandamentos", "mandamentos", "lei de deus", "lei divina", "mandamento de deus", "exodo 20", "êxodo 20"],
+text: `Os Dez Mandamentos são princípios apresentados por Deus em Êxodo 20:1–17 e Deuteronômio 5:6–21.
+
+Eles orientam o relacionamento da humanidade com Deus e com o próximo. Os primeiros mandamentos tratam da relação com Deus, enquanto os demais abordam aspectos da convivência humana.
+
+Jesus resumiu os princípios da lei em dois grandes mandamentos: amar a Deus de todo o coração e amar o próximo como a si mesmo (Mateus 22:37–40).
+
+Na compreensão adventista, a lei de Deus continua sendo uma referência moral para a vida cristã. Entretanto, ninguém é salvo por cumprir mandamentos. A salvação é recebida pela graça, mediante a fé em Cristo.
+
+A obediência é uma resposta de amor a Deus, e não uma tentativa de conquistar Sua aceitação.
+
+Para estudar mais: Êxodo 20:1–17; Deuteronômio 5:6–21; Mateus 5:17–19 e Mateus 22:37–40.`
 },
 {
-keys: ["santuário", "santuario", "santuário celestial", "sumo sacerdote"],
-text: "Hebreus 4:14–16 e 8:1–2 apresentam Jesus como Sumo Sacerdote no santuário celestial. Na compreensão adventista, o santuário terrestre apontava para o ministério de Cristo em favor da humanidade. Daniel 8:14 também é estudado nesse contexto."
+keys: ["santuario celestial", "santuário celestial", "santuario", "santuário", "juizo investigativo", "juízo investigativo", "servico sacerdotal de jesus"],
+text: `O tema do santuário ocupa um lugar importante na teologia adventista. No Antigo Testamento, Deus orientou Israel a construir um santuário para representar Sua presença no meio do povo (Êxodo 25:8).
+
+O serviço realizado no santuário terrestre ensinava sobre o pecado, o perdão, a reconciliação e o plano da salvação.
+
+O livro de Hebreus apresenta Jesus como nosso grande Sumo Sacerdote, que realiza um ministério em favor da humanidade no santuário celestial (Hebreus 4:14–16; 8:1–2 e 9:11–14).
+
+A Igreja Adventista relaciona Daniel 8:14 e outras passagens proféticas à compreensão de um ministério especial de Cristo no santuário celestial.
+
+Esse tema deve ser estudado com atenção ao contexto histórico e bíblico, reconhecendo que outras tradições cristãs podem interpretar essas passagens de maneira diferente.
+
+O centro da mensagem é Jesus Cristo, Sua obra de salvação e Sua intercessão em favor da humanidade.
+
+Para estudar mais: Êxodo 25:8; Levítico 16; Daniel 8:14; Hebreus 4:14–16; 8:1–2 e 9:11–14.`
 },
 {
-keys: ["oração", "orar", "como orar", "falar com deus"],
-text: "A oração é uma conversa sincera com Deus. Jesus ensinou Seus discípulos a orar em Mateus 6:5–13. Filipenses 4:6–7 também apresenta a oração como uma maneira de entregar preocupações a Deus. Você pode começar agradecendo, apresentando seus pedidos e buscando orientação."
+keys: ["oracao", "oração", "como orar", "falar com deus", "conversar com deus", "pai nosso", "orar"],
+text: `A oração é uma forma de relacionamento e comunhão com Deus. Por meio dela, podemos expressar gratidão, apresentar preocupações, pedir orientação e buscar fortalecimento espiritual.
+
+Em Mateus 6:5–13, Jesus ensina que a oração deve ser sincera e apresenta o Pai Nosso como um modelo.
+
+Lucas 11:1–13 também apresenta ensinamentos de Jesus sobre a oração e a confiança em Deus.
+
+Filipenses 4:6–7 orienta os cristãos a apresentar seus pedidos a Deus com oração e gratidão, confiando em Sua paz.
+
+Orar não significa utilizar palavras mágicas ou garantir que todos os pedidos serão atendidos exatamente como desejamos. Significa cultivar confiança, humildade e relacionamento com Deus.
+
+Você pode começar falando com Deus de maneira simples e sincera, agradecendo, reconhecendo suas necessidades e pedindo sabedoria.
+
+Para estudar mais: Mateus 6:5–13; Lucas 11:1–13; Filipenses 4:6–7 e 1 João 5:14.`
 },
 {
-keys: ["trindade", "pai filho espírito santo"],
-text: "A Igreja Adventista crê em um só Deus: Pai, Filho e Espírito Santo, três Pessoas coeternas. Estude Mateus 28:19, 2 Coríntios 13:13 e 1 Pedro 1:2."
+keys: ["trindade", "pai filho espirito santo", "pai filho espírito santo", "quem e deus", "quem é deus", "deus e jesus", "deus é jesus"],
+text: `A doutrina da Trindade ensina que existe um único Deus que Se revela em três pessoas eternas: Pai, Filho e Espírito Santo.
+
+Na compreensão adventista, o Pai, o Filho e o Espírito Santo são plenamente divinos, distintos entre si e unidos em natureza, propósito e amor.
+
+Mateus 28:19 apresenta o batismo em nome do Pai, do Filho e do Espírito Santo.
+
+João 1:1–3 e 1:14 apresenta a divindade de Jesus e Sua encarnação. Atos 5:3–4 relaciona o Espírito Santo à própria pessoa de Deus.
+
+A Trindade não significa três deuses independentes, mas um único Deus em três pessoas.
+
+É um ensinamento central da fé adventista e de muitas outras tradições cristãs.
+
+Para estudar mais: Mateus 28:19; João 1:1–14; João 14:16–17 e 2 Coríntios 13:13.`
 },
 {
-keys: ["apocalipse", "daniel", "profecias bíblicas"],
-text: "Daniel e Apocalipse são livros proféticos que devem ser estudados considerando seu contexto histórico, literário e bíblico. Daniel 2:31–45 apresenta uma visão sobre reinos e o reino eterno de Deus. Apocalipse 14:6–12 apresenta a mensagem do evangelho eterno. Não devemos estabelecer datas para a volta de Jesus."
+keys: ["daniel", "apocalipse", "profecias biblicas", "profecias bíblicas", "bestas do apocalipse", "sete selos", "trombetas do apocalipse", "fim dos tempos"],
+text: `Daniel e Apocalipse são livros proféticos fundamentais para o estudo das profecias bíblicas.
+
+O livro de Daniel apresenta sonhos e visões relacionados à história dos reinos, ao conflito entre o bem e o mal e à soberania de Deus. Daniel 2 apresenta uma estátua que representa uma sequência de reinos, enquanto Daniel 7 apresenta visões simbólicas de animais.
+
+O Apocalipse apresenta Jesus Cristo como o centro da profecia e revela a vitória final de Deus sobre o mal.
+
+Na compreensão adventista, as profecias devem ser estudadas comparando Escritura com Escritura, considerando o contexto histórico, os símbolos e a mensagem central de cada passagem.
+
+É importante evitar especulações, previsões de datas e interpretações sensacionalistas. A Bíblia apresenta a profecia para fortalecer a fé, orientar a vida cristã e revelar a esperança em Cristo.
+
+Para estudar mais: Daniel 2; Daniel 7; Daniel 8; Apocalipse 1:1–3; Apocalipse 14:6–12 e Apocalipse 21–22.`
 },
 {
-keys: ["quem é jesus", "jesus cristo", "filho de deus"],
-text: "Jesus Cristo é o centro da fé cristã. João 1:1–14 apresenta o Verbo que Se fez carne. Colossenses 1:15–20 fala de Sua relação com a criação e Sua supremacia. Para os adventistas, Jesus é o Filho eterno de Deus, Salvador e Senhor."
+keys: ["jesus cristo", "quem e jesus", "quem é jesus", "filho de deus", "divindade de cristo", "vida de jesus", "morte de jesus", "ressurreicao de jesus", "ressurreição de jesus"],
+text: `Jesus Cristo é o centro da fé cristã e da mensagem bíblica. Na compreensão adventista, Ele é o Filho de Deus, plenamente divino, que Se tornou humano para revelar o caráter de Deus e oferecer salvação à humanidade.
+
+João 1:1–14 apresenta a Palavra como divina e ensina que ela Se fez carne. Colossenses 1:15–20 destaca a posição de Cristo na criação e na reconciliação.
+
+Durante Seu ministério, Jesus ensinou sobre o amor, o perdão, a justiça, a fé e o Reino de Deus.
+
+Sua morte na cruz representa o sacrifício em favor da humanidade, e Sua ressurreição é a base da esperança cristã (1 Coríntios 15:3–8).
+
+Jesus também é apresentado como nosso intercessor e Sumo Sacerdote (Hebreus 4:14–16).
+
+Conhecer Jesus significa estudar Seus ensinamentos, compreender Seu caráter e buscar viver segundo Seus princípios.
+
+Para estudar mais: João 1:1–14; Colossenses 1:15–20; Filipenses 2:5–11 e 1 Coríntios 15:3–8.`
 },
 {
-keys: ["batismo", "como ser batizado"],
-text: "O batismo representa a união com Cristo, o arrependimento e o início de uma nova vida. A Igreja Adventista pratica o batismo por imersão, seguindo o simbolismo apresentado em Romanos 6:1–6. Leia também Mateus 28:19–20 e Atos 2:38."
+keys: ["batismo", "ser batizado", "batizar", "batismo por imersao", "batismo por imersão", "batismo adventista"],
+text: `O batismo é uma expressão pública de fé em Jesus Cristo e de compromisso com uma nova vida com Deus.
+
+Em Mateus 28:19–20, Jesus orienta Seus discípulos a fazer discípulos e batizá-los em nome do Pai, do Filho e do Espírito Santo.
+
+Atos 2:38 relaciona o arrependimento ao batismo, enquanto Romanos 6:1–6 apresenta o batismo como símbolo da morte para a antiga vida e do início de uma nova caminhada com Cristo.
+
+A Igreja Adventista pratica o batismo por imersão, entendendo que esse método representa de maneira especial a morte, o sepultamento e a ressurreição de Jesus.
+
+O batismo deve ser uma decisão consciente, acompanhada de orientação bíblica e fé pessoal. Não deve ser realizado por pressão ou obrigação.
+
+Para estudar mais: Mateus 28:19–20; Atos 2:38; Romanos 6:1–6 e Colossenses 2:12.`
 },
 {
-keys: ["dízimo", "dizimo", "ofertas", "contribuição"],
-text: "A Bíblia apresenta o dízimo e as ofertas como expressões de fidelidade e gratidão a Deus. Leia Levítico 27:30, Malaquias 3:10 e 2 Coríntios 9:7. A contribuição deve ser feita com consciência, generosidade e disposição voluntária."
+keys: ["dizimo", "dízimo", "ofertas", "oferta", "devolver o dizimo", "devolver o dízimo", "contribuicao financeira", "contribuição financeira"],
+text: `Na compreensão adventista, o dízimo e as ofertas são formas de reconhecer que tudo pertence a Deus e de contribuir voluntariamente com a missão da igreja.
+
+Levítico 27:30 apresenta o dízimo como separado para Deus. Malaquias 3:10 contém uma orientação sobre a fidelidade nos dízimos, dentro do contexto da aliança com Israel.
+
+No Novo Testamento, 2 Coríntios 9:6–8 ensina que a contribuição deve acontecer com generosidade e disposição, não por tristeza ou obrigação.
+
+O dízimo é tradicionalmente compreendido pelos adventistas como a décima parte da renda, enquanto as ofertas são contribuições voluntárias.
+
+Essas práticas não compram bênçãos, não garantem prosperidade financeira e não substituem uma vida de amor e justiça. A contribuição deve ser responsável e nunca motivada por manipulação ou pressão.
+
+Para estudar mais: Gênesis 14:18–20; Levítico 27:30; Malaquias 3:10 e 2 Coríntios 9:6–8.`
 },
 {
-keys: ["alimentação", "saúde", "vida saudável", "cuidado com o corpo"],
-text: "A Igreja Adventista incentiva o cuidado integral com a saúde física, mental e espiritual. 1 Coríntios 6:19–20 e Romanos 12:1–2 são textos importantes para esse estudo. O cuidado com o corpo deve ser equilibrado e respeitoso."
+keys: ["saude", "saúde", "estilo de vida adventista", "alimentacao", "alimentação", "cuidado com o corpo", "corpo como templo", "principios de saude", "princípios de saúde"],
+text: `A Igreja Adventista valoriza o cuidado integral da saúde, considerando que o corpo, a mente e a vida espiritual estão relacionados.
+
+Em 1 Coríntios 6:19–20, Paulo ensina que o corpo deve ser tratado com respeito, pois é templo do Espírito Santo.
+
+Romanos 12:1–2 apresenta o convite para oferecer a vida a Deus e buscar uma transformação da mente.
+
+Entre os princípios de saúde valorizados pelos adventistas estão alimentação equilibrada, atividade física adequada, descanso, contato com a natureza, equilíbrio emocional e evitar substâncias prejudiciais.
+
+Muitos adventistas também escolhem uma alimentação vegetariana, embora as práticas alimentares possam variar entre os membros.
+
+Esses princípios não significam que uma pessoa nunca ficará doente ou que a doença seja resultado de falta de fé. Cuidados espirituais podem caminhar junto com acompanhamento médico e científico.
+
+Para estudar mais: Gênesis 1:29; 1 Coríntios 6:19–20; Romanos 12:1–2 e 3 João 1:2.`
 }
 ];
 
