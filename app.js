@@ -52,7 +52,7 @@ let dayIndex=new Date().getDate()%daily.length;function showDaily(){const d=dail
 const answers = [
 {
 keys: ["sábado", "sabado", "sétimo dia", "setimo dia", "dia de descanso"],
-text: "Na compreensão adventista, o sábado é o sétimo dia da semana, separado por Deus na criação. Gênesis 2:1–3 apresenta sua origem, e Êxodo 20:8–11 registra o quarto mandamento. Jesus também ensinou sobre o propósito do sábado em Marcos 2:27–28. Para os adventistas, é um dia de descanso, adoração, comunhão e serviço."
+text: "O sábado é apresentado na Bíblia como o sétimo dia da semana. Sua origem está na criação, quando Deus descansou, abençoou e santificou esse dia (Gênesis 2:1–3). Posteriormente, o sábado foi incluído nos Dez Mandamentos (Êxodo 20:8–11). Jesus demonstrou que o sábado foi estabelecido para o benefício da humanidade (Marcos 2:27–28) e participou das atividades religiosas nesse dia (Lucas 4:16). Na compreensão da Igreja Adventista do Sétimo Dia, o sábado continua sendo um dia especial de descanso, adoração, comunhão com Deus, convivência familiar e serviço ao próximo. Também é um memorial da criação e um sinal de relacionamento com Deus (Ezequiel 20:12). Para aprofundar o estudo, leia Gênesis 2:1–3, Êxodo 20:8–11, Isaías 58:13–14 e Hebreus 4:9–11. É importante considerar o contexto de cada passagem e reconhecer que diferentes tradições cristãs interpretam a observância do sábado de maneiras distintas."
 },
 {
 keys: ["volta de jesus", "segunda vinda", "jesus vai voltar", "quando jesus voltará", "retorno de cristo"],
