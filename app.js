@@ -307,46 +307,57 @@ return value
 }
 
 function reply(q) {
-const clean = normalizeText(q);
+  const clean = normalizeText(q);
 
-const aliases = [
-{
-keys: ["por que os adventistas guardam", "importância do sábado", "sabado ainda e valido", "dia de descanso segundo a biblia"],
-topic: "sábado"
-},
-{
-keys: ["jesus vai voltar quando", "como será a volta de jesus", "segunda vinda de cristo"],
-topic: "volta de jesus"
-},
-{
-keys: ["como alcançar a salvação", "como posso ser salvo", "o que preciso fazer para ser salvo"],
-topic: "salvação"
-},
-{
-keys: ["quem criou deus", "quem é o criador", "origem de deus"],
-topic: "trindade"
-}
-];
+  const aliases = [
+    {
+      keys: ["por que os adventistas guardam", "importancia do sabado", "sabado ainda e valido", "dia de descanso segundo a biblia"],
+      topic: "sabado"
+    },
+    {
+      keys: ["jesus vai voltar quando", "como sera a volta de jesus", "segunda vinda de cristo"],
+      topic: "volta de jesus"
+    },
+    {
+      keys: ["como alcancar a salvacao", "como posso ser salvo", "o que preciso fazer para ser salvo"],
+      topic: "salvacao"
+    },
+    {
+      keys: ["quem criou deus", "quem e o criador", "origem de deus"],
+      topic: "trindade"
+    }
+  ];
 
-const matchedAlias = aliases.find(alias =>
-  alias.keys.some(key => clean.includes(normalizeText(key)))
-);
+  const matchedAlias = aliases.find(alias =>
+    alias.keys.some(key => clean.includes(normalizeText(key)))
+  );
 
-const searchText = matchedAlias ? normalizeText(matchedAlias.topic) : clean;
+  const searchText = matchedAlias
+    ? normalizeText(matchedAlias.topic)
+    : clean;
 
-const found = answers.find(answer =>
-  answer.keys.some(key => {
-    const normalizedKey = normalizeText(key);
-    return searchText.includes(normalizedKey);
-  })
-);
+  const rankedAnswers = answers
+    .map(answer => {
+      const matchedKeys = answer.keys
+        .map(key => normalizeText(key))
+        .filter(key => searchText.includes(key));
 
-if (found) {
-return found.text +
-"\n\n📖 Sugestão: leia as passagens bíblicas indicadas em seu contexto e compare outros textos relacionados.";
-}
+      const score = matchedKeys.reduce(
+        (total, key) => total + key.length,
+        0
+      );
 
-return "Obrigado pela sua pergunta! Ainda não tenho uma resposta cadastrada especificamente para esse assunto.\n\nO ADVENTISTA IA está em desenvolvimento. Para estudar com segurança, procure o tema na Bíblia, leia o capítulo completo e compare passagens relacionadas.\n\nVocê também pode reformular sua pergunta ou perguntar sobre Jesus, sábado, salvação, oração, batismo, Dez Mandamentos, Daniel ou Apocalipse.\n\nA perspectiva deste aplicativo é adventista, e procuramos apresentar as referências bíblicas com responsabilidade.";
+      return { answer, score };
+    })
+    .filter(item => item.score > 0)
+    .sort((a, b) => b.score - a.score);
+
+  if (rankedAnswers.length > 0) {
+    return rankedAnswers[0].answer.text +
+      "\n\n📖 Sugestão: leia as passagens bíblicas indicadas em seu contexto e compare outros textos relacionados.";
+  }
+
+  return "Obrigado pela sua pergunta! Ainda não tenho uma resposta cadastrada especificamente para esse assunto.\n\nPara estudar com segurança, procure o tema na Bíblia, leia o capítulo completo e compare passagens relacionadas.\n\nVocê também pode perguntar sobre Jesus, sábado, salvação, oração, batismo, Dez Mandamentos, Daniel ou Apocalipse.\n\nA perspectiva deste aplicativo é adventista, e procuramos apresentar as referências bíblicas com responsabilidade.";
 }
 function addMessage(text,kind){const el=document.createElement("div");el.className="bubble "+kind;el.textContent=text;$("#chatMessages").append(el);$("#chatMessages").scrollTop=$("#chatMessages").scrollHeight}
 $("#chatForm").addEventListener("submit",e=>{e.preventDefault();const q=$("#chatInput").value.trim();if(!q)return;addMessage(q,"user");$("#chatInput").value="";setTimeout(()=>addMessage(reply(q),"assistant"),180)});
