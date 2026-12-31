@@ -228,8 +228,7 @@ keys: [
   "carneiro e bode",
   "chifre pequeno daniel 8",
   "visao de daniel 8",
-  "2300 tardes e manhas"
-],
+  "2300 tardes e manhas"],
 text: `Daniel 8 apresenta uma visão profética recebida por Daniel durante o período do Império Babilônico.
 
 Na visão aparecem:
@@ -247,6 +246,7 @@ A mensagem central é que Deus conduz a história e que Seu plano de restauraç�
 
 Para estudar mais: Daniel 8:1–27 e Hebreus 8–9.`
 },
+{
 keys: ["daniel apocalipse", "apocalipse", "profecias biblicas", "profecias bíblicas", "bestas do apocalipse", "sete selos", "trombetas do apocalipse", "fim dos tempos"],
 text: `Daniel e Apocalipse são livros proféticos fundamentais para o estudo das profecias bíblicas.
 
