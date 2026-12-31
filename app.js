@@ -309,55 +309,48 @@ return value
 function reply(q) {
   const clean = normalizeText(q);
 
-  const aliases = [
-    {
-      keys: ["por que os adventistas guardam", "importancia do sabado", "sabado ainda e valido", "dia de descanso segundo a biblia"],
-      topic: "sabado"
-    },
-    {
-      keys: ["jesus vai voltar quando", "como sera a volta de jesus", "segunda vinda de cristo"],
-      topic: "volta de jesus"
-    },
-    {
-      keys: ["como alcancar a salvacao", "como posso ser salvo", "o que preciso fazer para ser salvo"],
-      topic: "salvacao"
-    },
-    {
-      keys: ["quem criou deus", "quem e o criador", "origem de deus"],
-      topic: "trindade"
-    }
-  ];
+  const extra = "\n\n📖 Sugestão: leia as passagens bíblicas indicadas em seu contexto e compare outros textos relacionados.";
 
-  const matchedAlias = aliases.find(alias =>
-    alias.keys.some(key => clean.includes(normalizeText(key)))
-  );
-
-  const searchText = matchedAlias
-    ? normalizeText(matchedAlias.topic)
-    : clean;
-
-  const rankedAnswers = answers
-    .map(answer => {
-      const matchedKeys = answer.keys
-        .map(key => normalizeText(key))
-        .filter(key => searchText.includes(key));
-
-      const score = matchedKeys.reduce(
-        (total, key) => total + key.length,
-        0
-      );
-
-      return { answer, score };
-    })
-    .filter(item => item.score > 0)
-    .sort((a, b) => b.score - a.score);
-
-  if (rankedAnswers.length > 0) {
-    return rankedAnswers[0].answer.text +
-      "\n\n📖 Sugestão: leia as passagens bíblicas indicadas em seu contexto e compare outros textos relacionados.";
+  // Daniel 2
+  if (
+    clean.includes("daniel 2") ||
+    clean.includes("sonho de nabucodonosor") ||
+    clean.includes("estatua de daniel")
+  ) {
+    const a = answers.find(item =>
+      item.keys.some(key => normalizeText(key) === "daniel 2")
+    );
+    if (a) return a.text + extra;
   }
 
-  return "Obrigado pela sua pergunta! Ainda não tenho uma resposta cadastrada especificamente para esse assunto.\n\nPara estudar com segurança, procure o tema na Bíblia, leia o capítulo completo e compare passagens relacionadas.\n\nVocê também pode perguntar sobre Jesus, sábado, salvação, oração, batismo, Dez Mandamentos, Daniel ou Apocalipse.\n\nA perspectiva deste aplicativo é adventista, e procuramos apresentar as referências bíblicas com responsabilidade.";
+  // Daniel 7
+  if (
+    clean.includes("daniel 7") ||
+    clean.includes("quatro animais") ||
+    clean.includes("quatro bestas")
+  ) {
+    const a = answers.find(item =>
+      item.keys.some(key => normalizeText(key) === "daniel 7")
+    );
+    if (a) return a.text + extra;
+  }
+
+  // Demais assuntos: prioriza palavras-chave mais específicas
+  const ranked = answers.map(item => {
+    const score = item.keys.reduce((best, key) => {
+      const normalized = normalizeText(key);
+      return clean.includes(normalized)
+        ? Math.max(best, normalized.length)
+        : best;
+    }, 0);
+
+    return { item, score };
+  }).filter(result => result.score > 0)
+    .sort((a, b) => b.score - a.score);
+
+  if (ranked.length) return ranked[0].item.text + extra;
+
+  return "Obrigado pela sua pergunta! Ainda não tenho uma resposta cadastrada especificamente para esse assunto.\n\nO ADVENTISTA IA está em desenvolvimento. Tente reformular sua pergunta ou consultar diretamente as passagens bíblicas relacionadas.";
 }
 function addMessage(text,kind){const el=document.createElement("div");el.className="bubble "+kind;el.textContent=text;$("#chatMessages").append(el);$("#chatMessages").scrollTop=$("#chatMessages").scrollHeight}
 $("#chatForm").addEventListener("submit",e=>{e.preventDefault();const q=$("#chatInput").value.trim();if(!q)return;addMessage(q,"user");$("#chatInput").value="";setTimeout(()=>addMessage(reply(q),"assistant"),180)});
