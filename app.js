@@ -121,11 +121,36 @@ return value
 function reply(q) {
 const clean = normalizeText(q);
 
+const aliases = [
+{
+keys: ["por que os adventistas guardam", "importância do sábado", "sabado ainda e valido", "dia de descanso segundo a biblia"],
+topic: "sábado"
+},
+{
+keys: ["jesus vai voltar quando", "como será a volta de jesus", "segunda vinda de cristo"],
+topic: "volta de jesus"
+},
+{
+keys: ["como alcançar a salvação", "como posso ser salvo", "o que preciso fazer para ser salvo"],
+topic: "salvação"
+},
+{
+keys: ["quem criou deus", "quem é o criador", "origem de deus"],
+topic: "trindade"
+}
+];
+
+const matchedAlias = aliases.find(alias =>
+  alias.keys.some(key => clean.includes(normalizeText(key)))
+);
+
+const searchText = matchedAlias ? matchedAlias.topic : clean;
+
 const found = answers.find(answer =>
-answer.keys.some(key => {
-const normalizedKey = normalizeText(key);
-return clean.includes(normalizedKey);
-})
+  answer.keys.some(key => {
+    const normalizedKey = normalizeText(key);
+    return searchText.includes(normalizedKey);
+  })
 );
 
 if (found) {
