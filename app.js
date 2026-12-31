@@ -185,12 +185,48 @@ A Trindade não significa três deuses independentes, mas um único Deus em trê
 Para estudar mais: Mateus 28:19; João 1:1–14; João 14:16–17 e 2 Coríntios 13:13.`
 },
 {
-keys: ["daniel", "apocalipse", "profecias biblicas", "profecias bíblicas", "bestas do apocalipse", "sete selos", "trombetas do apocalipse", "fim dos tempos"],
+keys: ["daniel 2", "sonho de nabucodonosor", "estatua de daniel", "estátua de daniel", "estatua de ouro", "estátua de ouro"],
+text: `Daniel 2 apresenta um sonho dado por Deus ao rei Nabucodonosor, da Babilônia. No sonho, o rei vê uma grande estátua composta por diferentes materiais. Daniel, com a orientação de Deus, revela o sonho e explica seu significado.
+
+A estátua representa uma sequência de reinos:
+
+1. Cabeça de ouro: representa o Império Babilônico (Daniel 2:37–38).
+2. Peito e braços de prata: representam um reino que sucederia Babilônia.
+3. Ventre e quadris de bronze: representam outro reino posterior.
+4. Pernas de ferro: representam um reino forte, simbolizado pelo ferro.
+5. Pés de ferro e barro: representam uma fase de reinos divididos, sem a mesma unidade e força do reino anterior.
+
+Na interpretação historicista tradicional adventista, esses reinos são identificados como Babilônia, Medo-Pérsia, Grécia e Roma, seguidos pela divisão do Império Romano.
+
+Depois, uma pedra cortada sem auxílio de mãos humanas atinge a estátua e se transforma em uma grande montanha que enche toda a Terra (Daniel 2:34–35).
+
+A pedra representa o reino eterno de Deus, que jamais será destruído (Daniel 2:44–45).
+
+A mensagem central é que os reinos humanos são passageiros, mas o reino de Deus permanecerá para sempre.
+
+Para estudar mais: Daniel 2:1–45, especialmente os versículos 31–45.`
+},
+{
+keys: ["daniel 7", "quatro animais", "quatro bestas", "pequeno chifre de daniel", "chifre pequeno"],
+text: `Daniel 7 apresenta uma visão profética de quatro grandes animais que saem do mar. A própria visão relaciona esses animais a quatro reis ou reinos (Daniel 7:17).
+
+Na interpretação historicista tradicional adventista, os quatro animais representam Babilônia, Medo-Pérsia, Grécia e Roma.
+
+O quarto animal é descrito de maneira diferente dos anteriores e possui dez chifres. A visão também apresenta um pequeno chifre, que recebe destaque na interpretação profética adventista.
+
+Daniel também contempla o julgamento celestial e a figura do Filho do Homem recebendo domínio, glória e um reino eterno (Daniel 7:9–14).
+
+A mensagem central é que Deus continua soberano sobre a história e que o domínio final pertence ao Seu reino.
+
+Para estudar mais: Daniel 7:1–28.`
+},
+{
+keys: ["daniel apocalipse", "apocalipse", "profecias biblicas", "profecias bíblicas", "bestas do apocalipse", "sete selos", "trombetas do apocalipse", "fim dos tempos"],
 text: `Daniel e Apocalipse são livros proféticos fundamentais para o estudo das profecias bíblicas.
 
-O livro de Daniel apresenta sonhos e visões relacionados à história dos reinos, ao conflito entre o bem e o mal e à soberania de Deus. Daniel 2 apresenta uma estátua que representa uma sequência de reinos, enquanto Daniel 7 apresenta visões simbólicas de animais.
+Daniel apresenta sonhos e visões relacionados à história dos reinos, ao conflito entre o bem e o mal e à soberania de Deus.
 
-O Apocalipse apresenta Jesus Cristo como o centro da profecia e revela a vitória final de Deus sobre o mal.
+Apocalipse apresenta Jesus Cristo como o centro da profecia e revela a vitória final de Deus sobre o mal.
 
 Na compreensão adventista, as profecias devem ser estudadas comparando Escritura com Escritura, considerando o contexto histórico, os símbolos e a mensagem central de cada passagem.
 
