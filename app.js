@@ -49,19 +49,92 @@ renderBeliefs();$("#beliefSearch").addEventListener("input",e=>renderBeliefs(e.t
 function renderStudies(){const list=$("#studyList");studies.forEach((s,i)=>{const el=document.createElement("button");el.className="list-card";el.innerHTML=`<span><b>${s.title}</b><small>${s.level} · ${s.intro}</small></span><span class="num">→</span>`;el.onclick=()=>{const d=$("#studyDetail");d.classList.remove("hidden");d.innerHTML=`<button onclick="this.parentElement.classList.add('hidden')">← Voltar aos estudos</button><h2>${s.title}</h2><p>${s.intro}</p>${s.sections.map((x,j)=>`<h3>${j+1}. ${x[0]}</h3><p>${x[1]}</p><p><b>Pergunta:</b> ${x[2]}</p><p><b>Resposta:</b> ${x[3]}</p>`).join("")}<h3>Conclusão</h3><p>Reserve um momento para conversar com Deus sobre o que aprendeu. Releia os textos bíblicos e anote dúvidas para pesquisar com cuidado.</p><button id="completeStudy">Marcar estudo como concluído ✓</button><p id="studyStatus"></p>`;$("#completeStudy").onclick=()=>{let done=JSON.parse(localStorage.getItem("studiesDone")||"[]");if(!done.includes(i))done.push(i);localStorage.setItem("studiesDone",JSON.stringify(done));$("#studyStatus").textContent="Estudo marcado como concluído neste aparelho."};d.scrollIntoView({behavior:"smooth"})};list.append(el)})}
 renderStudies();
 let dayIndex=new Date().getDate()%daily.length;function showDaily(){const d=daily[dayIndex];$("#dailyTitle").textContent=d[0];$("#dailyVerse").textContent=d[1];$("#dailyRef").textContent=d[2];$("#dailyReflection").textContent=d[3];$("#dailyAction").textContent=d[4];$("#dailyPrayer").textContent=d[5]}showDaily();$("#newDaily").onclick=()=>{dayIndex=(dayIndex+1)%daily.length;showDaily()};
-const answers=[
-{keys:["sábado","sabado","sétimo dia","setimo dia"],text:"Na compreensão adventista, o sábado é o sétimo dia da semana, separado por Deus na criação e incluído nos Dez Mandamentos. A Bíblia diz que Deus abençoou e santificou o sétimo dia (Gênesis 2:1–3) e ordena: “Lembra-te do dia de sábado, para o santificar” (Êxodo 20:8–11). Jesus também frequentava a sinagoga no sábado (Lucas 4:16) e ensinou que “o sábado foi estabelecido por causa do homem” (Marcos 2:27). Os adventistas observam o sábado do pôr do sol de sexta-feira ao pôr do sol de sábado, buscando descanso, adoração e serviço.\n\nLeia também: Isaías 58:13–14; Mateus 12:8. A interpretação de textos sobre sábado deve considerar o contexto de cada passagem."},
-{keys:["volta de jesus","segunda vinda","jesus voltará","jesus voltara"],text:"A Bíblia ensina que Jesus voltará pessoalmente e de modo visível. Ele prometeu: “voltarei e vos receberei para mim mesmo” (João 14:1–3). Mateus 24:30–31 descreve Sua vinda em glória, e 1 Tessalonicenses 4:16–17 fala da ressurreição dos que morreram em Cristo. A data não foi revelada: Mateus 24:36 diz que ninguém sabe o dia e a hora. Na perspectiva adventista, essa promessa é uma esperança que chama à vigilância, ao amor e à missão."},
-{keys:["salvação","salvacao","ser salvo","graça","graca"],text:"Na fé cristã e na compreensão adventista, a salvação é um presente da graça de Deus, recebido pela fé em Jesus Cristo. Efésios 2:8–10 ensina que somos salvos pela graça, mediante a fé, e que as boas obras são fruto dessa nova vida, não o pagamento pela salvação. Romanos 5:8 mostra o amor de Deus em Cristo. O arrependimento e a transformação são respostas à atuação do Espírito Santo (João 3:3–8; Tito 3:4–7)."},
-{keys:["estado dos mortos","mortos","morte","alma"],text:"Os adventistas entendem que a morte é um estado de inconsciência, comparado na Bíblia ao sono, até a ressurreição. Eclesiastes 9:5–6 descreve os mortos como sem conhecimento das atividades desta vida; Jesus comparou a morte de Lázaro ao sono (João 11:11–14). A esperança bíblica está na ressurreição na volta de Cristo (1 Tessalonicenses 4:13–18; 1 Coríntios 15:51–54). Esse tema possui interpretações diferentes entre tradições cristãs; é importante ler as passagens em contexto."},
-{keys:["ellen white","ellen g. white","profecia"],text:"Ellen G. White (1827–1915) foi uma escritora e uma das pioneiras do movimento adventista. A Igreja Adventista entende que seu ministério manifestou o dom de profecia, mas afirma que a Bíblia é a norma final de fé e prática. Seus escritos não substituem as Escrituras. Textos para estudar o dom de profecia: Joel 2:28–29; Efésios 4:11–13; 1 Tessalonicenses 5:19–21; Apocalipse 19:10."},
-{keys:["dez mandamentos","mandamentos","lei de deus"],text:"Os Dez Mandamentos estão registrados em Êxodo 20:1–17 e Deuteronômio 5:6–21. Eles apresentam princípios de amor a Deus e ao próximo. Jesus resumiu a lei no amor a Deus e ao próximo (Mateus 22:37–40). Na compreensão adventista, a obediência não compra a salvação: é uma resposta de amor e fé (Efésios 2:8–10; João 14:15)."},
-{keys:["santuário","santuario"],text:"Hebreus apresenta Jesus como Sumo Sacerdote e ministro do santuário celestial (Hebreus 4:14–16; 8:1–2). Na compreensão adventista, o serviço do santuário terrestre apontava para o ministério de Cristo em favor da humanidade. Daniel 8:14 é estudado em conjunto com Hebreus e outras passagens, considerando seu contexto profético."},
-{keys:["oração","orar","orar"],text:"A oração é uma conversa sincera com Deus. Jesus ensinou Seus discípulos a orar (Mateus 6:5–13), e Filipenses 4:6–7 convida a apresentar pedidos a Deus com gratidão. Você pode começar falando com simplicidade, agradecendo, confessando o que precisa e pedindo sabedoria. Não existe uma fórmula obrigatória."},
-{keys:["trindade"],text:"A crença adventista é que há um só Deus: Pai, Filho e Espírito Santo, três Pessoas coeternas. Entre as passagens estudadas estão Mateus 28:19, 2 Coríntios 13:13 e 1 Pedro 1:2. João 1:1–3 apresenta a divindade do Verbo, e João 14–16 fala da atuação do Espírito Santo."},
-{keys:["apocalipse","daniel"],text:"Daniel e Apocalipse são livros proféticos que devem ser estudados com oração, atenção ao contexto e comparação das Escrituras. Daniel 2 apresenta uma visão de reinos e do reino eterno de Deus (Daniel 2:31–45). Apocalipse 14:6–12 apresenta o evangelho eterno e um chamado à adoração. Evite estabelecer datas para a volta de Jesus (Mateus 24:36)."}
+const answers = [
+{
+keys: ["sábado", "sabado", "sétimo dia", "setimo dia", "dia de descanso"],
+text: "Na compreensão adventista, o sábado é o sétimo dia da semana, separado por Deus na criação. Gênesis 2:1–3 apresenta sua origem, e Êxodo 20:8–11 registra o quarto mandamento. Jesus também ensinou sobre o propósito do sábado em Marcos 2:27–28. Para os adventistas, é um dia de descanso, adoração, comunhão e serviço."
+},
+{
+keys: ["volta de jesus", "segunda vinda", "jesus vai voltar", "quando jesus voltará", "retorno de cristo"],
+text: "A Bíblia ensina que Jesus voltará pessoalmente e de maneira visível. Leia João 14:1–3, Mateus 24:30–36 e 1 Tessalonicenses 4:16–17. A data da volta de Jesus não foi revelada. Na esperança adventista, esse acontecimento representa a promessa de restauração e vida eterna."
+},
+{
+keys: ["salvação", "salvacao", "ser salvo", "graça", "graca", "como ser salvo"],
+text: "A salvação é um presente da graça de Deus, recebido pela fé em Jesus Cristo. Efésios 2:8–10 ensina que não somos salvos pelas obras, embora as boas obras sejam fruto da fé. Leia também Romanos 5:8 e João 3:16. Na compreensão adventista, a obediência é uma resposta de amor a Deus."
+},
+{
+keys: ["estado dos mortos", "o que acontece depois da morte", "alma", "morte", "mortos"],
+text: "Na compreensão adventista, a morte é comparada ao sono e os mortos aguardam a ressurreição. Entre as passagens estudadas estão Eclesiastes 9:5–6, João 11:11–14 e 1 Tessalonicenses 4:13–18. Outras tradições cristãs interpretam esses textos de maneiras diferentes."
+},
+{
+keys: ["ellen white", "ellen g white", "quem foi ellen", "espírito de profecia"],
+text: "Ellen G. White foi uma das pioneiras do movimento adventista e uma escritora cristã. A Igreja Adventista entende que seu ministério manifestou o dom de profecia. Entretanto, a Bíblia permanece como norma final de fé e prática. Leia 1 Tessalonicenses 5:19–21 e Apocalipse 19:10."
+},
+{
+keys: ["dez mandamentos", "mandamentos", "lei de deus"],
+text: "Os Dez Mandamentos estão registrados em Êxodo 20:1–17 e Deuteronômio 5:6–21. Jesus resumiu os princípios da lei no amor a Deus e ao próximo, conforme Mateus 22:37–40."
+},
+{
+keys: ["santuário", "santuario", "santuário celestial", "sumo sacerdote"],
+text: "Hebreus 4:14–16 e 8:1–2 apresentam Jesus como Sumo Sacerdote no santuário celestial. Na compreensão adventista, o santuário terrestre apontava para o ministério de Cristo em favor da humanidade. Daniel 8:14 também é estudado nesse contexto."
+},
+{
+keys: ["oração", "orar", "como orar", "falar com deus"],
+text: "A oração é uma conversa sincera com Deus. Jesus ensinou Seus discípulos a orar em Mateus 6:5–13. Filipenses 4:6–7 também apresenta a oração como uma maneira de entregar preocupações a Deus. Você pode começar agradecendo, apresentando seus pedidos e buscando orientação."
+},
+{
+keys: ["trindade", "pai filho espírito santo"],
+text: "A Igreja Adventista crê em um só Deus: Pai, Filho e Espírito Santo, três Pessoas coeternas. Estude Mateus 28:19, 2 Coríntios 13:13 e 1 Pedro 1:2."
+},
+{
+keys: ["apocalipse", "daniel", "profecias bíblicas"],
+text: "Daniel e Apocalipse são livros proféticos que devem ser estudados considerando seu contexto histórico, literário e bíblico. Daniel 2:31–45 apresenta uma visão sobre reinos e o reino eterno de Deus. Apocalipse 14:6–12 apresenta a mensagem do evangelho eterno. Não devemos estabelecer datas para a volta de Jesus."
+},
+{
+keys: ["quem é jesus", "jesus cristo", "filho de deus"],
+text: "Jesus Cristo é o centro da fé cristã. João 1:1–14 apresenta o Verbo que Se fez carne. Colossenses 1:15–20 fala de Sua relação com a criação e Sua supremacia. Para os adventistas, Jesus é o Filho eterno de Deus, Salvador e Senhor."
+},
+{
+keys: ["batismo", "como ser batizado"],
+text: "O batismo representa a união com Cristo, o arrependimento e o início de uma nova vida. A Igreja Adventista pratica o batismo por imersão, seguindo o simbolismo apresentado em Romanos 6:1–6. Leia também Mateus 28:19–20 e Atos 2:38."
+},
+{
+keys: ["dízimo", "dizimo", "ofertas", "contribuição"],
+text: "A Bíblia apresenta o dízimo e as ofertas como expressões de fidelidade e gratidão a Deus. Leia Levítico 27:30, Malaquias 3:10 e 2 Coríntios 9:7. A contribuição deve ser feita com consciência, generosidade e disposição voluntária."
+},
+{
+keys: ["alimentação", "saúde", "vida saudável", "cuidado com o corpo"],
+text: "A Igreja Adventista incentiva o cuidado integral com a saúde física, mental e espiritual. 1 Coríntios 6:19–20 e Romanos 12:1–2 são textos importantes para esse estudo. O cuidado com o corpo deve ser equilibrado e respeitoso."
+}
 ];
-function reply(q){const clean=q.toLowerCase();const found=answers.find(a=>a.keys.some(k=>clean.includes(k)));if(found)return found.text;return "Obrigado pela pergunta! Nesta primeira versão, ainda não tenho uma resposta temática pronta para esse assunto.\n\nPara estudar com segurança, procure palavras-chave na Bíblia, leia o capítulo inteiro e compare passagens relacionadas. Você pode começar por 2 Timóteo 3:16–17 e Atos 17:11. A perspectiva deste aplicativo é adventista, mas não devemos inventar referências nem afirmar como certo algo que não foi verificado.\n\nTente perguntar sobre sábado, salvação, volta de Jesus, estado dos mortos, Dez Mandamentos, Ellen G. White, santuário, Trindade, Daniel ou Apocalipse."}
+
+function normalizeText(value) {
+return value
+.toLowerCase()
+.normalize("NFD")
+.replace(/[\u0300-\u036f]/g, "")
+.replace(/[^\p{L}\p{N}\s]/gu, " ")
+.replace(/\s+/g, " ")
+.trim();
+}
+
+function reply(q) {
+const clean = normalizeText(q);
+
+const found = answers.find(answer =>
+answer.keys.some(key => {
+const normalizedKey = normalizeText(key);
+return clean.includes(normalizedKey);
+})
+);
+
+if (found) {
+return found.text +
+"\n\n📖 Sugestão: leia as passagens bíblicas indicadas em seu contexto e compare outros textos relacionados.";
+}
+
+return "Obrigado pela sua pergunta! Ainda não tenho uma resposta cadastrada especificamente para esse assunto.\n\nO ADVENTISTA IA está em desenvolvimento. Para estudar com segurança, procure o tema na Bíblia, leia o capítulo completo e compare passagens relacionadas.\n\nVocê também pode reformular sua pergunta ou perguntar sobre Jesus, sábado, salvação, oração, batismo, Dez Mandamentos, Daniel ou Apocalipse.\n\nA perspectiva deste aplicativo é adventista, e procuramos apresentar as referências bíblicas com responsabilidade.";
+}
 function addMessage(text,kind){const el=document.createElement("div");el.className="bubble "+kind;el.textContent=text;$("#chatMessages").append(el);$("#chatMessages").scrollTop=$("#chatMessages").scrollHeight}
 $("#chatForm").addEventListener("submit",e=>{e.preventDefault();const q=$("#chatInput").value.trim();if(!q)return;addMessage(q,"user");$("#chatInput").value="";setTimeout(()=>addMessage(reply(q),"assistant"),180)});
 $$("[data-question]").forEach(b=>b.onclick=()=>{$("#chatInput").value=b.dataset.question;$("#chatForm").requestSubmit()});
