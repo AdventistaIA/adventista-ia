@@ -360,6 +360,17 @@ function reply(q) {
     );
     if (a) return a.text + extra;
   }
+    // Daniel 8
+  if (
+    clean.includes("daniel 8") ||
+    clean.includes("carneiro e bode") ||
+    clean.includes("2300 tardes e manhas")
+  ) {
+    const a = answers.find(item =>
+      item.keys.some(key => normalizeText(key) === "daniel 8")
+    );
+    if (a) return a.text + extra;
+  }
 
   // Demais assuntos: prioriza palavras-chave mais específicas
   const ranked = answers.map(item => {
