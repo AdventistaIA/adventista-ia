@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#123b2d">
+  <meta name="description" content="ADVENTISTA IA — Conhecimento bíblico, fé e comunhão com Deus.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>ADVENTISTA IA</title>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="brand-mark">✦</div><div><strong>ADVENTISTA IA</strong><small>Conhecimento bíblico, fé e comunhão com Deus.</small></div></div>
+  <button class="icon-btn" id="installBtn" hidden aria-label="Instalar aplicativo">＋</button>
+</header>
+<main>
+  <section id="home" class="screen active">
+    <div class="hero">
+      <span class="eyebrow">BEM-VINDO(A)</span>
+      <h1>Conheça a Palavra.<br><em>Fortaleça sua fé.</em></h1>
+      <p>Um espaço para estudar a Bíblia e conhecer a perspectiva adventista com respeito e fundamento bíblico.</p>
+      <button class="primary" data-go="chat">Conversar com a IA <span>→</span></button>
+      <div class="verse-card"><div class="gold">✧ VERSÍCULO PARA REFLETIR</div><blockquote>“Lâmpada para os meus pés é a tua palavra e luz para o meu caminho.”</blockquote><small>Salmos 119:105 — Almeida Revista e Atualizada</small></div>
+    </div>
+    <h2>Explore</h2>
+    <div class="tiles">
+      <button class="tile" data-go="chat"><span>✧</span><b>Chat bíblico</b><small>Tire suas dúvidas</small></button>
+      <button class="tile" data-go="studies"><span>▤</span><b>Estudos bíblicos</b><small>Aprenda passo a passo</small></button>
+      <button class="tile" data-go="beliefs"><span>✝</span><b>28 crenças</b><small>Conheça a fé adventista</small></button>
+      <button class="tile" data-go="daily"><span>☼</span><b>Devocional</b><small>Uma pausa com Deus</small></button>
+    </div>
+    <p class="notice">Conteúdo de estudo na perspectiva da Igreja Adventista do Sétimo Dia. Leia sempre o contexto bíblico e confira as referências em sua Bíblia.</p>
+  </section>
+
+  <section id="chat" class="screen">
+    <div class="section-head"><div><span class="eyebrow">PERGUNTAS E RESPOSTAS</span><h1>Chat bíblico</h1></div><button class="subtle" id="clearChat">Limpar</button></div>
+    <div class="disclaimer">As respostas desta primeira versão usam uma base de orientação bíblica local. Não é um modelo generativo conectado à internet.</div>
+    <div id="chatMessages" class="messages"><div class="bubble assistant">Olá! Posso ajudar com temas bíblicos e ensinamentos adventistas. Pergunte, por exemplo: “Por que os adventistas guardam o sábado?”</div></div>
+    <form id="chatForm" class="chat-form"><input id="chatInput" autocomplete="off" placeholder="Escreva sua pergunta..." aria-label="Sua pergunta"><button class="send" aria-label="Enviar">➤</button></form>
+    <div class="suggestions"><button data-question="Por que os adventistas guardam o sábado?">O sábado</button><button data-question="O que a Bíblia ensina sobre a volta de Jesus?">Volta de Jesus</button><button data-question="Como posso entender a salvação?">Salvação</button></div>
+  </section>
+
+  <section id="studies" class="screen">
+    <span class="eyebrow">APRENDA NO SEU RITMO</span><h1>Estudos bíblicos</h1>
+    <p class="lead">Estudos introdutórios com textos para leitura, perguntas e uma aplicação prática.</p>
+    <div id="studyList" class="content-list"></div>
+    <div id="studyDetail" class="detail hidden"></div>
+  </section>
+
+  <section id="beliefs" class="screen">
+    <span class="eyebrow">BIBLIOTECA ADVENTISTA</span><h1>28 crenças fundamentais</h1>
+    <p class="lead">Uma apresentação resumida da compreensão adventista. Abra cada tema para ver a explicação e referências bíblicas.</p>
+    <input class="search" id="beliefSearch" placeholder="Pesquisar crença..." aria-label="Pesquisar crença">
+    <div id="beliefList" class="content-list"></div>
+    <div id="beliefDetail" class="detail hidden"></div>
+  </section>
+
+  <section id="daily" class="screen">
+    <span class="eyebrow">MOMENTO COM DEUS</span><h1>Reflexão diária</h1>
+    <article class="daily-card">
+      <div class="gold">PALAVRA PARA HOJE</div><h2 id="dailyTitle">Confie no Senhor</h2>
+      <blockquote id="dailyVerse">“Confia no Senhor de todo o teu coração.”</blockquote><b id="dailyRef">Provérbios 3:5</b>
+      <hr><h3>Reflexão</h3><p id="dailyReflection"></p>
+      <h3>Aplicação prática</h3><p id="dailyAction"></p>
+      <h3>Oração sugerida</h3><p id="dailyPrayer"></p>
+    </article>
+    <button class="primary" id="newDaily">Ver outra reflexão <span>↻</span></button>
+  </section>
+</main>
+<nav class="bottom-nav">
+  <button class="nav-item selected" data-go="home"><span>⌂</span>Início</button>
+  <button class="nav-item" data-go="chat"><span>✧</span>Chat</button>
+  <button class="nav-item" data-go="studies"><span>▤</span>Estudos</button>
+  <button class="nav-item" data-go="beliefs"><span>✝</span>28 crenças</button>
+  <button class="nav-item" data-go="daily"><span>☼</span>Diário</button>
+</nav>
+<script src="app.js"></script>
+</body>
+</html>

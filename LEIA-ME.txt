@@ -1,0 +1,24 @@
+ADVENTISTA IA — PRIMEIRA VERSÃO PWA
+
+O que já funciona:
+- Tela inicial e navegação adaptada para celular.
+- Chat temático com respostas locais e referências bíblicas.
+- Biblioteca resumida das 28 crenças fundamentais.
+- Estudos bíblicos com leitura, perguntas, respostas e conclusão.
+- Reflexões diárias com aplicação e oração.
+- Marca estudo concluído usando armazenamento local do aparelho.
+- Pode funcionar offline depois de carregado e instalado.
+
+IMPORTANTE SOBRE A IA:
+Esta versão ainda NÃO usa um modelo generativo. O chat usa respostas temáticas locais para evitar depender de API paga ou expor chaves. Para uma IA generativa de verdade, será necessário conectar um modelo e um servidor intermediário seguro. Hospedagem e inferência gratuitas podem ter limites e não há garantia de gratuidade permanente. Nunca coloque uma chave secreta diretamente no app.
+
+COMO PUBLICAR:
+1. Extraia este ZIP.
+2. Envie os arquivos para um serviço de hospedagem estática que ofereça HTTPS (por exemplo, GitHub Pages ou Cloudflare Pages).
+3. Publique a pasta inteira, mantendo os nomes e a estrutura.
+4. Abra o endereço HTTPS no Chrome do Android.
+5. No menu do Chrome, escolha "Instalar app" ou "Adicionar à tela inicial".
+O service worker e a instalação PWA exigem HTTPS ou localhost.
+
+CONTEÚDO:
+As descrições das crenças são sínteses introdutórias, não transcrições oficiais integrais. As referências devem ser conferidas em uma Bíblia. Para publicação pública, revise conteúdo, direitos autorais, acessibilidade e a redação doutrinária com fontes oficiais da Igreja Adventista.
