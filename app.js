@@ -144,7 +144,7 @@ const matchedAlias = aliases.find(alias =>
   alias.keys.some(key => clean.includes(normalizeText(key)))
 );
 
-const searchText = matchedAlias ? matchedAlias.topic : clean;
+const searchText = matchedAlias ? normalizeText(matchedAlias.topic) : clean;
 
 const found = answers.find(answer =>
   answer.keys.some(key => {
