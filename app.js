@@ -60,7 +60,7 @@ text: "A Bíblia ensina que Jesus voltará pessoalmente e de maneira visível. L
 },
 {
 keys: ["salvação", "salvacao", "ser salvo", "graça", "graca", "como ser salvo"],
-text: "A salvação é um presente da graça de Deus, recebido pela fé em Jesus Cristo. Efésios 2:8–10 ensina que não somos salvos pelas obras, embora as boas obras sejam fruto da fé. Leia também Romanos 5:8 e João 3:16. Na compreensão adventista, a obediência é uma resposta de amor a Deus."
+text: "A salvação é um presente da graça de Deus, oferecido à humanidade por meio de Jesus Cristo. Efésios 2:8–10 ensina que somos salvos pela graça, mediante a fé, e não por nossas próprias obras. Isso significa que ninguém pode conquistar a salvação como recompensa por seus méritos. João 3:16 apresenta o amor de Deus ao enviar Seu Filho para que todo aquele que Nele crê tenha a vida eterna. Romanos 5:1–2 explica que somos justificados pela fé e temos paz com Deus por meio de Jesus Cristo. Tiago 2:17–18 ensina que a fé verdadeira se manifesta em atitudes e obras. Na compreensão adventista, a obediência aos mandamentos e as boas obras não compram a salvação; são frutos de uma vida transformada pelo amor de Cristo. Para aprofundar, leia Efésios 2:8–10, João 3:16, Romanos 5:1–2, Tiago 2:14–18 e Gálatas 2:16."
 },
 {
 keys: ["estado dos mortos", "o que acontece depois da morte", "alma", "morte", "mortos"],
